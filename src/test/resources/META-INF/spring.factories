@@ -1,0 +1,2 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    m2gdil.ugb.sat.config.SqlTestContainersSpringContextCustomizerFactory
