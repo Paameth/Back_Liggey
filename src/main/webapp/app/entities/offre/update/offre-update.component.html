@@ -1,0 +1,237 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-offre-heading" data-cy="OffreCreateUpdateHeading" jhiTranslate="frontLiggeyApp.offre.home.createOrEditLabel">
+        Créer ou éditer un Offre
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="frontLiggeyApp.offre.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let intituleRef = editForm.get('intitule')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_intitule" jhiTranslate="frontLiggeyApp.offre.intitule">Intitule</label>
+          <input type="text" class="form-control" name="intitule" id="field_intitule" data-cy="intitule" formControlName="intitule" />
+          @if (intituleRef.invalid && (intituleRef.dirty || intituleRef.touched)) {
+            <div>
+              @if (editForm.get('intitule')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let descriptionRef = editForm.get('description')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_description" jhiTranslate="frontLiggeyApp.offre.description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+          @if (descriptionRef.invalid && (descriptionRef.dirty || descriptionRef.touched)) {
+            <div>
+              @if (editForm.get('description')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let typeContratRef = editForm.get('typeContrat')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_typeContrat" jhiTranslate="frontLiggeyApp.offre.typeContrat">Type Contrat</label>
+          <select class="form-control" name="typeContrat" formControlName="typeContrat" id="field_typeContrat" data-cy="typeContrat">
+            <option [ngValue]="null">{{ 'frontLiggeyApp.TypeContrat.null' | translate }}</option>
+            @for (typeContrat of typeContratValues; track $index) {
+              <option [value]="typeContrat">{{ 'frontLiggeyApp.TypeContrat.' + typeContrat | translate }}</option>
+            }
+          </select>
+          @if (typeContratRef.invalid && (typeContratRef.dirty || typeContratRef.touched)) {
+            <div>
+              @if (editForm.get('typeContrat')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let posteRef = editForm.get('poste')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_poste" jhiTranslate="frontLiggeyApp.offre.poste">Poste</label>
+          <input type="text" class="form-control" name="poste" id="field_poste" data-cy="poste" formControlName="poste" />
+          @if (posteRef.invalid && (posteRef.dirty || posteRef.touched)) {
+            <div>
+              @if (editForm.get('poste')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_photo" jhiTranslate="frontLiggeyApp.offre.photo">Photo</label>
+          <input type="text" class="form-control" name="photo" id="field_photo" data-cy="photo" formControlName="photo" />
+        </div>
+
+        @let localisationRef = editForm.get('localisation')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_localisation" jhiTranslate="frontLiggeyApp.offre.localisation">Localisation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="localisation"
+            id="field_localisation"
+            data-cy="localisation"
+            formControlName="localisation"
+          />
+          @if (localisationRef.invalid && (localisationRef.dirty || localisationRef.touched)) {
+            <div>
+              @if (editForm.get('localisation')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let remunerationRef = editForm.get('remuneration')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_remuneration" jhiTranslate="frontLiggeyApp.offre.remuneration">Remuneration</label>
+          <input
+            type="number"
+            class="form-control"
+            name="remuneration"
+            id="field_remuneration"
+            data-cy="remuneration"
+            formControlName="remuneration"
+          />
+          @if (remunerationRef.invalid && (remunerationRef.dirty || remunerationRef.touched)) {
+            <div>
+              @if (editForm.get('remuneration')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('remuneration')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Ce champ doit être un nombre.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let datePublicationRef = editForm.get('datePublication')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_datePublication" jhiTranslate="frontLiggeyApp.offre.datePublication">Date Publication</label>
+          <div class="d-flex">
+            <input
+              id="field_datePublication"
+              data-cy="datePublication"
+              type="datetime-local"
+              class="form-control"
+              name="datePublication"
+              formControlName="datePublication"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (datePublicationRef.invalid && (datePublicationRef.dirty || datePublicationRef.touched)) {
+            <div>
+              @if (editForm.get('datePublication')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('datePublication')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >Ce champ doit être une date et une heure.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateExpiration" jhiTranslate="frontLiggeyApp.offre.dateExpiration">Date Expiration</label>
+          <div class="d-flex">
+            <input
+              id="field_dateExpiration"
+              data-cy="dateExpiration"
+              type="datetime-local"
+              class="form-control"
+              name="dateExpiration"
+              formControlName="dateExpiration"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nombrePostes" jhiTranslate="frontLiggeyApp.offre.nombrePostes">Nombre Postes</label>
+          <input
+            type="number"
+            class="form-control"
+            name="nombrePostes"
+            id="field_nombrePostes"
+            data-cy="nombrePostes"
+            formControlName="nombrePostes"
+          />
+        </div>
+
+        @let statutRef = editForm.get('statut')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_statut" jhiTranslate="frontLiggeyApp.offre.statut">Statut</label>
+          <input type="checkbox" class="form-check" name="statut" id="field_statut" data-cy="statut" formControlName="statut" />
+          @if (statutRef.invalid && (statutRef.dirty || statutRef.touched)) {
+            <div>
+              @if (editForm.get('statut')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_recruteur" jhiTranslate="frontLiggeyApp.offre.recruteur">Recruteur</label>
+          <select
+            class="form-control"
+            id="field_recruteur"
+            data-cy="recruteur"
+            name="recruteur"
+            formControlName="recruteur"
+            [compareWith]="compareRecruteur"
+          >
+            <option [ngValue]="null"></option>
+            @for (recruteurOption of recruteursSharedCollection; track $index) {
+              <option [ngValue]="recruteurOption">{{ recruteurOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

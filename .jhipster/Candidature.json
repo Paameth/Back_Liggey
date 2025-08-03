@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "changelogDate": "20250803212600"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "dateCandidature",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "Candidature",
+  "relationships": [
+    {
+      "otherEntityName": "offre",
+      "relationshipName": "offre",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "candidat",
+      "relationshipName": "candidat",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

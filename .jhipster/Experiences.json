@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20250803212601"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "poste",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "ville",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "typeContrat",
+      "fieldType": "TypeContrat",
+      "fieldValues": "STAGE,CDD,CDI"
+    },
+    {
+      "fieldName": "entreprise",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Experiences",
+  "relationships": [
+    {
+      "otherEntityName": "candidat",
+      "otherEntityRelationshipName": "experiences",
+      "relationshipName": "candidat",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (diplomes(); as diplomesRef) {
+      <div>
+        <h2 data-cy="diplomesDetailsHeading"><span jhiTranslate="frontLiggeyApp.diplomes.detail.title">Diplomes</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ diplomesRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.diplomes.intituleDiplome">Intitule Diplome</span></dt>
+          <dd>
+            <span>{{ diplomesRef.intituleDiplome }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.diplomes.niveau">Niveau</span></dt>
+          <dd>
+            <span>{{ diplomesRef.niveau }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.diplomes.etablissement">Etablissement</span></dt>
+          <dd>
+            <span>{{ diplomesRef.etablissement }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.diplomes.dateDebut">Date Debut</span></dt>
+          <dd>
+            <span>{{ diplomesRef.dateDebut | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.diplomes.dateFin">Date Fin</span></dt>
+          <dd>
+            <span>{{ diplomesRef.dateFin | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.diplomes.candidat">Candidat</span></dt>
+          <dd>
+            @if (diplomes()!.candidat) {
+              <div>
+                <a [routerLink]="['/candidat', diplomes()!.candidat?.id, 'view']">{{ diplomesRef.candidat?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/diplomes', diplomesRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

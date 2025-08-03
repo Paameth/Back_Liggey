@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (recruteur(); as recruteurRef) {
+      <div>
+        <h2 data-cy="recruteurDetailsHeading"><span jhiTranslate="frontLiggeyApp.recruteur.detail.title">Recruteur</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ recruteurRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.recruteur.nomEntreprise">Nom Entreprise</span></dt>
+          <dd>
+            <span>{{ recruteurRef.nomEntreprise }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.recruteur.secteurEntreprise">Secteur Entreprise</span></dt>
+          <dd>
+            <span>{{ recruteurRef.secteurEntreprise }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.recruteur.user">User</span></dt>
+          <dd>
+            @if (recruteur()!.user) {
+              <div>
+                <a [routerLink]="['/user-profile', recruteur()!.user?.id, 'view']">{{ recruteurRef.user?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/recruteur', recruteurRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

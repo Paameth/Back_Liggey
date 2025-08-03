@@ -1,0 +1,114 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-diplomes-heading" data-cy="DiplomesCreateUpdateHeading" jhiTranslate="frontLiggeyApp.diplomes.home.createOrEditLabel">
+        Créer ou éditer un Diplomes
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="frontLiggeyApp.diplomes.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_intituleDiplome" jhiTranslate="frontLiggeyApp.diplomes.intituleDiplome"
+            >Intitule Diplome</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="intituleDiplome"
+            id="field_intituleDiplome"
+            data-cy="intituleDiplome"
+            formControlName="intituleDiplome"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_niveau" jhiTranslate="frontLiggeyApp.diplomes.niveau">Niveau</label>
+          <input type="text" class="form-control" name="niveau" id="field_niveau" data-cy="niveau" formControlName="niveau" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_etablissement" jhiTranslate="frontLiggeyApp.diplomes.etablissement">Etablissement</label>
+          <input
+            type="text"
+            class="form-control"
+            name="etablissement"
+            id="field_etablissement"
+            data-cy="etablissement"
+            formControlName="etablissement"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateDebut" jhiTranslate="frontLiggeyApp.diplomes.dateDebut">Date Debut</label>
+          <div class="d-flex">
+            <input
+              id="field_dateDebut"
+              data-cy="dateDebut"
+              type="datetime-local"
+              class="form-control"
+              name="dateDebut"
+              formControlName="dateDebut"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateFin" jhiTranslate="frontLiggeyApp.diplomes.dateFin">Date Fin</label>
+          <div class="d-flex">
+            <input
+              id="field_dateFin"
+              data-cy="dateFin"
+              type="datetime-local"
+              class="form-control"
+              name="dateFin"
+              formControlName="dateFin"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_candidat" jhiTranslate="frontLiggeyApp.diplomes.candidat">Candidat</label>
+          <select
+            class="form-control"
+            id="field_candidat"
+            data-cy="candidat"
+            name="candidat"
+            formControlName="candidat"
+            [compareWith]="compareCandidat"
+          >
+            <option [ngValue]="null"></option>
+            @for (candidatOption of candidatsSharedCollection; track $index) {
+              <option [ngValue]="candidatOption">{{ candidatOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+
+
+entity UserProfile {
+  telephone Integer,
+  dateNaissance Instant,
+  adresse String
+}
+
+
+
+
+
+enum TypeContrat {
+    STAGE, CDD, CDI
+}
+
+entity Offre{
+	intitule String required,
+    description String required,
+    typeContrat TypeContrat required,
+    poste String required,
+    photo String,
+    localisation String required,
+    remuneration Integer required,
+    datePublication Instant required,
+    dateExpiration Instant,
+ 	nombrePostes Integer,
+    statut Boolean required
+    
+}
+
+entity Recruteur{
+	nomEntreprise String required,
+    secteurEntreprise String required
+}
+
+entity Candidat{
+	cv String ,
+    intitulePoste String,
+    ville String,
+    typeContratRecherche TypeContrat,
+    salaireDesiree Integer,
+    statut Boolean,
+    
+}
+
+
+entity Candidature{
+	dateCandidature Instant
+}
+
+entity Experiences{
+	poste String required,
+    ville String required,
+    typeContrat TypeContrat,
+    entreprise String required,
+}
+
+entity Diplomes{
+		intituleDiplome String,
+        niveau String,
+        etablissement String,
+        dateDebut Instant,
+        dateFin Instant
+        
+}
+
+entity Competences{
+	nomCompetence String,
+}
+
+entity AutresRessources{
+	liens String,
+    fichiers String,
+}
+
+
+
+relationship OneToMany{
+	Candidat{ressources} to AutresRessources{candidat},
+    Candidat{competences} to Competences{candidat},
+    Candidat{diplomes} to Diplomes{candidat},
+    Candidat{experiences} to Experiences{candidat},
+    Recruteur{offres} to Offre{recruteur}, //un recruteur peut publier plusieurs offres
+     //une offre peut recevoir plusieurs candidature
+    //chaque offre est liee a un seul recruteur et chaque candidature est liee a une seule offre
+}
+
+
+
+relationship OneToOne{
+	UserProfile{user} to User with builtInEntity,
+	Recruteur{user} to UserProfile,
+    Candidat{user} to UserProfile
+    
+}
+
+relationship ManyToOne{
+	Candidature{offre} to Offre,
+	Candidature{candidat} to Candidat
+    //Plusieurs Candidature peuvent appartenir au même Candidat, mais une candidature appartient à un seul Candidat.
+}
+
+service all with serviceClass
+dto all with mapstruct
+
+
+
+
+//unique Candidature(offre, candidat)
+
+
+
+
+
+
+
+

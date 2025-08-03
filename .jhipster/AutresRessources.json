@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "changelogDate": "20250803212604"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "liens",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "fichiers",
+      "fieldType": "String"
+    }
+  ],
+  "name": "AutresRessources",
+  "relationships": [
+    {
+      "otherEntityName": "candidat",
+      "otherEntityRelationshipName": "ressources",
+      "relationshipName": "candidat",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

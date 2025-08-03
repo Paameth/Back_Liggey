@@ -1,0 +1,26 @@
+{
+  "frontLiggeyApp": {
+    "autresRessources": {
+      "home": {
+        "title": "AutresRessources",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Autres Ressources",
+        "createOrEditLabel": "Créer ou éditer un Autres Ressources",
+        "notFound": "Aucun Autres Ressources trouvé"
+      },
+      "created": "Un nouveau Autres Ressources a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Autres Ressources avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Autres Ressources avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Autres Ressources {{ id }} ?"
+      },
+      "detail": {
+        "title": "Autres Ressources"
+      },
+      "id": "ID",
+      "liens": "Liens",
+      "fichiers": "Fichiers",
+      "candidat": "Candidat"
+    }
+  }
+}

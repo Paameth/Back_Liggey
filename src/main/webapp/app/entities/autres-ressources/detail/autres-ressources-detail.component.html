@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (autresRessources(); as autresRessourcesRef) {
+      <div>
+        <h2 data-cy="autresRessourcesDetailsHeading">
+          <span jhiTranslate="frontLiggeyApp.autresRessources.detail.title">Autres Ressources</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ autresRessourcesRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.autresRessources.liens">Liens</span></dt>
+          <dd>
+            <span>{{ autresRessourcesRef.liens }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.autresRessources.fichiers">Fichiers</span></dt>
+          <dd>
+            <span>{{ autresRessourcesRef.fichiers }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.autresRessources.candidat">Candidat</span></dt>
+          <dd>
+            @if (autresRessources()!.candidat) {
+              <div>
+                <a [routerLink]="['/candidat', autresRessources()!.candidat?.id, 'view']">{{ autresRessourcesRef.candidat?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/autres-ressources', autresRessourcesRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,123 @@
+<div>
+  <h2 id="page-heading" data-cy="ExperiencesHeading">
+    <span jhiTranslate="frontLiggeyApp.experiences.home.title">Experiences</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="frontLiggeyApp.experiences.home.refreshListLabel">Actualiser la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-experiences"
+        [routerLink]="['/experiences/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="frontLiggeyApp.experiences.home.createLabel">Créer un nouveau Experiences</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (experiences().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="frontLiggeyApp.experiences.home.notFound">Aucun Experiences trouvé</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="poste">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.experiences.poste">Poste</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ville">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.experiences.ville">Ville</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="typeContrat">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.experiences.typeContrat">Type Contrat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="entreprise">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.experiences.entreprise">Entreprise</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="candidat.id">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.experiences.candidat">Candidat</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (experiences of experiences(); track trackId(experiences)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/experiences', experiences.id, 'view']">{{ experiences.id }}</a>
+              </td>
+              <td>{{ experiences.poste }}</td>
+              <td>{{ experiences.ville }}</td>
+              <td [jhiTranslate]="'frontLiggeyApp.TypeContrat.' + (experiences.typeContrat ?? 'null')">
+                {{ { null: '', STAGE: 'STAGE', CDD: 'CDD', CDI: 'CDI' }[experiences.typeContrat ?? 'null'] }}
+              </td>
+              <td>{{ experiences.entreprise }}</td>
+              <td>
+                @if (experiences.candidat) {
+                  <div>
+                    <a [routerLink]="['/candidat', experiences.candidat.id, 'view']">{{ experiences.candidat.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/experiences', experiences.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Voir</span>
+                  </a>
+
+                  <a [routerLink]="['/experiences', experiences.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(experiences)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

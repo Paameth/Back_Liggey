@@ -1,0 +1,25 @@
+{
+  "annotations": {
+    "changelogDate": "20250803212603"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nomCompetence",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Competences",
+  "relationships": [
+    {
+      "otherEntityName": "candidat",
+      "otherEntityRelationshipName": "competences",
+      "relationshipName": "candidat",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

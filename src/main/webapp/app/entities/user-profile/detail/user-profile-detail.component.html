@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (userProfile(); as userProfileRef) {
+      <div>
+        <h2 data-cy="userProfileDetailsHeading"><span jhiTranslate="frontLiggeyApp.userProfile.detail.title">User Profile</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ userProfileRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.userProfile.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ userProfileRef.telephone }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.userProfile.dateNaissance">Date Naissance</span></dt>
+          <dd>
+            <span>{{ userProfileRef.dateNaissance | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.userProfile.adresse">Adresse</span></dt>
+          <dd>
+            <span>{{ userProfileRef.adresse }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.userProfile.user">User</span></dt>
+          <dd>
+            <span>{{ userProfileRef.user?.id }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/user-profile', userProfileRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

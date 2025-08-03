@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (competences(); as competencesRef) {
+      <div>
+        <h2 data-cy="competencesDetailsHeading"><span jhiTranslate="frontLiggeyApp.competences.detail.title">Competences</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ competencesRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.competences.nomCompetence">Nom Competence</span></dt>
+          <dd>
+            <span>{{ competencesRef.nomCompetence }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.competences.candidat">Candidat</span></dt>
+          <dd>
+            @if (competences()!.candidat) {
+              <div>
+                <a [routerLink]="['/candidat', competences()!.candidat?.id, 'view']">{{ competencesRef.candidat?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/competences', competencesRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

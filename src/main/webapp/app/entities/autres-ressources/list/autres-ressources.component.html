@@ -1,0 +1,113 @@
+<div>
+  <h2 id="page-heading" data-cy="AutresRessourcesHeading">
+    <span jhiTranslate="frontLiggeyApp.autresRessources.home.title">AutresRessources</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="frontLiggeyApp.autresRessources.home.refreshListLabel">Actualiser la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-autres-ressources"
+        [routerLink]="['/autres-ressources/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="frontLiggeyApp.autresRessources.home.createLabel">Créer un nouveau Autres Ressources</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (autresRessources().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="frontLiggeyApp.autresRessources.home.notFound">Aucun Autres Ressources trouvé</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="liens">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.autresRessources.liens">Liens</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fichiers">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.autresRessources.fichiers">Fichiers</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="candidat.id">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.autresRessources.candidat">Candidat</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (autresRessources of autresRessources(); track trackId(autresRessources)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/autres-ressources', autresRessources.id, 'view']">{{ autresRessources.id }}</a>
+              </td>
+              <td>{{ autresRessources.liens }}</td>
+              <td>{{ autresRessources.fichiers }}</td>
+              <td>
+                @if (autresRessources.candidat) {
+                  <div>
+                    <a [routerLink]="['/candidat', autresRessources.candidat.id, 'view']">{{ autresRessources.candidat.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/autres-ressources', autresRessources.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Voir</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/autres-ressources', autresRessources.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(autresRessources)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

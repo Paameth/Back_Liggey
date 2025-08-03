@@ -1,0 +1,28 @@
+{
+  "frontLiggeyApp": {
+    "experiences": {
+      "home": {
+        "title": "Experiences",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Experiences",
+        "createOrEditLabel": "Créer ou éditer un Experiences",
+        "notFound": "Aucun Experiences trouvé"
+      },
+      "created": "Un nouveau Experiences a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Experiences avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Experiences avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Experiences {{ id }} ?"
+      },
+      "detail": {
+        "title": "Experiences"
+      },
+      "id": "ID",
+      "poste": "Poste",
+      "ville": "Ville",
+      "typeContrat": "Type Contrat",
+      "entreprise": "Entreprise",
+      "candidat": "Candidat"
+    }
+  }
+}

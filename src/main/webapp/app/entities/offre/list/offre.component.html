@@ -1,0 +1,179 @@
+<div>
+  <h2 id="page-heading" data-cy="OffreHeading">
+    <span jhiTranslate="frontLiggeyApp.offre.home.title">Offres</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="frontLiggeyApp.offre.home.refreshListLabel">Actualiser la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-offre"
+        [routerLink]="['/offre/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="frontLiggeyApp.offre.home.createLabel">Créer un nouveau Offre</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (offres().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="frontLiggeyApp.offre.home.notFound">Aucun Offre trouvé</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="intitule">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.intitule">Intitule</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="typeContrat">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.typeContrat">Type Contrat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="poste">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.poste">Poste</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="photo">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.photo">Photo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="localisation">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.localisation">Localisation</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="remuneration">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.remuneration">Remuneration</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="datePublication">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.datePublication">Date Publication</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateExpiration">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.dateExpiration">Date Expiration</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombrePostes">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.nombrePostes">Nombre Postes</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="statut">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.statut">Statut</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="recruteur.id">
+              <div class="d-flex">
+                <span jhiTranslate="frontLiggeyApp.offre.recruteur">Recruteur</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (offre of offres(); track trackId(offre)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/offre', offre.id, 'view']">{{ offre.id }}</a>
+              </td>
+              <td>{{ offre.intitule }}</td>
+              <td>{{ offre.description }}</td>
+              <td [jhiTranslate]="'frontLiggeyApp.TypeContrat.' + (offre.typeContrat ?? 'null')">
+                {{ { null: '', STAGE: 'STAGE', CDD: 'CDD', CDI: 'CDI' }[offre.typeContrat ?? 'null'] }}
+              </td>
+              <td>{{ offre.poste }}</td>
+              <td>{{ offre.photo }}</td>
+              <td>{{ offre.localisation }}</td>
+              <td>{{ offre.remuneration }}</td>
+              <td>{{ offre.datePublication | formatMediumDatetime }}</td>
+              <td>{{ offre.dateExpiration | formatMediumDatetime }}</td>
+              <td>{{ offre.nombrePostes }}</td>
+              <td>{{ offre.statut }}</td>
+              <td>
+                @if (offre.recruteur) {
+                  <div>
+                    <a [routerLink]="['/recruteur', offre.recruteur.id, 'view']">{{ offre.recruteur.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/offre', offre.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Voir</span>
+                  </a>
+
+                  <a [routerLink]="['/offre', offre.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(offre)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,103 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-candidat-heading" data-cy="CandidatCreateUpdateHeading" jhiTranslate="frontLiggeyApp.candidat.home.createOrEditLabel">
+        Créer ou éditer un Candidat
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="frontLiggeyApp.candidat.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cv" jhiTranslate="frontLiggeyApp.candidat.cv">Cv</label>
+          <input type="text" class="form-control" name="cv" id="field_cv" data-cy="cv" formControlName="cv" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_intitulePoste" jhiTranslate="frontLiggeyApp.candidat.intitulePoste">Intitule Poste</label>
+          <input
+            type="text"
+            class="form-control"
+            name="intitulePoste"
+            id="field_intitulePoste"
+            data-cy="intitulePoste"
+            formControlName="intitulePoste"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_ville" jhiTranslate="frontLiggeyApp.candidat.ville">Ville</label>
+          <input type="text" class="form-control" name="ville" id="field_ville" data-cy="ville" formControlName="ville" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_typeContratRecherche" jhiTranslate="frontLiggeyApp.candidat.typeContratRecherche"
+            >Type Contrat Recherche</label
+          >
+          <select
+            class="form-control"
+            name="typeContratRecherche"
+            formControlName="typeContratRecherche"
+            id="field_typeContratRecherche"
+            data-cy="typeContratRecherche"
+          >
+            <option [ngValue]="null">{{ 'frontLiggeyApp.TypeContrat.null' | translate }}</option>
+            @for (typeContrat of typeContratValues; track $index) {
+              <option [value]="typeContrat">{{ 'frontLiggeyApp.TypeContrat.' + typeContrat | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_salaireDesiree" jhiTranslate="frontLiggeyApp.candidat.salaireDesiree">Salaire Desiree</label>
+          <input
+            type="number"
+            class="form-control"
+            name="salaireDesiree"
+            id="field_salaireDesiree"
+            data-cy="salaireDesiree"
+            formControlName="salaireDesiree"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_statut" jhiTranslate="frontLiggeyApp.candidat.statut">Statut</label>
+          <input type="checkbox" class="form-check" name="statut" id="field_statut" data-cy="statut" formControlName="statut" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_user" jhiTranslate="frontLiggeyApp.candidat.user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUserProfile">
+            <option [ngValue]="null"></option>
+            @for (userProfileOption of usersCollection; track $index) {
+              <option [ngValue]="userProfileOption">{{ userProfileOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

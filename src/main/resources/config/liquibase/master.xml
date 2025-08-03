@@ -12,7 +12,25 @@
     <property name="timeType" value="time(6)" dbms="mysql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212556_added_entity_UserProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212557_added_entity_Offre.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212558_added_entity_Recruteur.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212559_added_entity_Candidat.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212600_added_entity_Candidature.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212601_added_entity_Experiences.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212602_added_entity_Diplomes.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212603_added_entity_Competences.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212604_added_entity_AutresRessources.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250803212556_added_entity_constraints_UserProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212557_added_entity_constraints_Offre.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212558_added_entity_constraints_Recruteur.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212559_added_entity_constraints_Candidat.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212600_added_entity_constraints_Candidature.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212601_added_entity_constraints_Experiences.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212602_added_entity_constraints_Diplomes.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212603_added_entity_constraints_Competences.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250803212604_added_entity_constraints_AutresRessources.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

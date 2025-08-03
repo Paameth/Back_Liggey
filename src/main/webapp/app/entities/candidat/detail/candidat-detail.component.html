@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (candidat(); as candidatRef) {
+      <div>
+        <h2 data-cy="candidatDetailsHeading"><span jhiTranslate="frontLiggeyApp.candidat.detail.title">Candidat</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ candidatRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.cv">Cv</span></dt>
+          <dd>
+            <span>{{ candidatRef.cv }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.intitulePoste">Intitule Poste</span></dt>
+          <dd>
+            <span>{{ candidatRef.intitulePoste }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.ville">Ville</span></dt>
+          <dd>
+            <span>{{ candidatRef.ville }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.typeContratRecherche">Type Contrat Recherche</span></dt>
+          <dd>
+            <span [jhiTranslate]="'frontLiggeyApp.TypeContrat.' + (candidatRef.typeContratRecherche ?? 'null')">{{
+              { null: '', STAGE: 'STAGE', CDD: 'CDD', CDI: 'CDI' }[candidatRef.typeContratRecherche ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.salaireDesiree">Salaire Desiree</span></dt>
+          <dd>
+            <span>{{ candidatRef.salaireDesiree }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.statut">Statut</span></dt>
+          <dd>
+            <span>{{ candidatRef.statut }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.candidat.user">User</span></dt>
+          <dd>
+            @if (candidat()!.user) {
+              <div>
+                <a [routerLink]="['/user-profile', candidat()!.user?.id, 'view']">{{ candidatRef.user?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/candidat', candidatRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

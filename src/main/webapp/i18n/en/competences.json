@@ -1,0 +1,25 @@
+{
+  "frontLiggeyApp": {
+    "competences": {
+      "home": {
+        "title": "Competences",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Competences",
+        "createOrEditLabel": "Create or edit a Competences",
+        "notFound": "No Competences found"
+      },
+      "created": "A new Competences is created with identifier {{ param }}",
+      "updated": "A Competences is updated with identifier {{ param }}",
+      "deleted": "A Competences is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Competences {{ id }}?"
+      },
+      "detail": {
+        "title": "Competences"
+      },
+      "id": "ID",
+      "nomCompetence": "Nom Competence",
+      "candidat": "Candidat"
+    }
+  }
+}

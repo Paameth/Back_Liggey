@@ -1,0 +1,29 @@
+{
+  "frontLiggeyApp": {
+    "diplomes": {
+      "home": {
+        "title": "Diplomes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Diplomes",
+        "createOrEditLabel": "Create or edit a Diplomes",
+        "notFound": "No Diplomes found"
+      },
+      "created": "A new Diplomes is created with identifier {{ param }}",
+      "updated": "A Diplomes is updated with identifier {{ param }}",
+      "deleted": "A Diplomes is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Diplomes {{ id }}?"
+      },
+      "detail": {
+        "title": "Diplomes"
+      },
+      "id": "ID",
+      "intituleDiplome": "Intitule Diplome",
+      "niveau": "Niveau",
+      "etablissement": "Etablissement",
+      "dateDebut": "Date Debut",
+      "dateFin": "Date Fin",
+      "candidat": "Candidat"
+    }
+  }
+}

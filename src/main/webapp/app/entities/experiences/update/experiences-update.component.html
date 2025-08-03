@@ -1,0 +1,113 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-experiences-heading"
+        data-cy="ExperiencesCreateUpdateHeading"
+        jhiTranslate="frontLiggeyApp.experiences.home.createOrEditLabel"
+      >
+        Créer ou éditer un Experiences
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="frontLiggeyApp.experiences.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let posteRef = editForm.get('poste')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_poste" jhiTranslate="frontLiggeyApp.experiences.poste">Poste</label>
+          <input type="text" class="form-control" name="poste" id="field_poste" data-cy="poste" formControlName="poste" />
+          @if (posteRef.invalid && (posteRef.dirty || posteRef.touched)) {
+            <div>
+              @if (editForm.get('poste')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let villeRef = editForm.get('ville')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_ville" jhiTranslate="frontLiggeyApp.experiences.ville">Ville</label>
+          <input type="text" class="form-control" name="ville" id="field_ville" data-cy="ville" formControlName="ville" />
+          @if (villeRef.invalid && (villeRef.dirty || villeRef.touched)) {
+            <div>
+              @if (editForm.get('ville')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_typeContrat" jhiTranslate="frontLiggeyApp.experiences.typeContrat">Type Contrat</label>
+          <select class="form-control" name="typeContrat" formControlName="typeContrat" id="field_typeContrat" data-cy="typeContrat">
+            <option [ngValue]="null">{{ 'frontLiggeyApp.TypeContrat.null' | translate }}</option>
+            @for (typeContrat of typeContratValues; track $index) {
+              <option [value]="typeContrat">{{ 'frontLiggeyApp.TypeContrat.' + typeContrat | translate }}</option>
+            }
+          </select>
+        </div>
+
+        @let entrepriseRef = editForm.get('entreprise')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_entreprise" jhiTranslate="frontLiggeyApp.experiences.entreprise">Entreprise</label>
+          <input
+            type="text"
+            class="form-control"
+            name="entreprise"
+            id="field_entreprise"
+            data-cy="entreprise"
+            formControlName="entreprise"
+          />
+          @if (entrepriseRef.invalid && (entrepriseRef.dirty || entrepriseRef.touched)) {
+            <div>
+              @if (editForm.get('entreprise')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_candidat" jhiTranslate="frontLiggeyApp.experiences.candidat">Candidat</label>
+          <select
+            class="form-control"
+            id="field_candidat"
+            data-cy="candidat"
+            name="candidat"
+            formControlName="candidat"
+            [compareWith]="compareCandidat"
+          >
+            <option [ngValue]="null"></option>
+            @for (candidatOption of candidatsSharedCollection; track $index) {
+              <option [ngValue]="candidatOption">{{ candidatOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

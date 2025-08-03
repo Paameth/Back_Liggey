@@ -1,0 +1,73 @@
+{
+  "annotations": {
+    "changelogDate": "20250803212559"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cv",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "intitulePoste",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ville",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "typeContratRecherche",
+      "fieldType": "TypeContrat",
+      "fieldValues": "STAGE,CDD,CDI"
+    },
+    {
+      "fieldName": "salaireDesiree",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "Boolean"
+    }
+  ],
+  "name": "Candidat",
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "relationshipName": "user",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "autresRessources",
+      "otherEntityRelationshipName": "candidat",
+      "relationshipName": "ressources",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "competences",
+      "otherEntityRelationshipName": "candidat",
+      "relationshipName": "competences",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "diplomes",
+      "otherEntityRelationshipName": "candidat",
+      "relationshipName": "diplomes",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "experiences",
+      "otherEntityRelationshipName": "candidat",
+      "relationshipName": "experiences",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

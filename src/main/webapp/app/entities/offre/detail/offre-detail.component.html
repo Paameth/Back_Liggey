@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (offre(); as offreRef) {
+      <div>
+        <h2 data-cy="offreDetailsHeading"><span jhiTranslate="frontLiggeyApp.offre.detail.title">Offre</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ offreRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.intitule">Intitule</span></dt>
+          <dd>
+            <span>{{ offreRef.intitule }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.description">Description</span></dt>
+          <dd>
+            <span>{{ offreRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.typeContrat">Type Contrat</span></dt>
+          <dd>
+            <span [jhiTranslate]="'frontLiggeyApp.TypeContrat.' + (offreRef.typeContrat ?? 'null')">{{
+              { null: '', STAGE: 'STAGE', CDD: 'CDD', CDI: 'CDI' }[offreRef.typeContrat ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.poste">Poste</span></dt>
+          <dd>
+            <span>{{ offreRef.poste }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.photo">Photo</span></dt>
+          <dd>
+            <span>{{ offreRef.photo }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.localisation">Localisation</span></dt>
+          <dd>
+            <span>{{ offreRef.localisation }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.remuneration">Remuneration</span></dt>
+          <dd>
+            <span>{{ offreRef.remuneration }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.datePublication">Date Publication</span></dt>
+          <dd>
+            <span>{{ offreRef.datePublication | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.dateExpiration">Date Expiration</span></dt>
+          <dd>
+            <span>{{ offreRef.dateExpiration | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.nombrePostes">Nombre Postes</span></dt>
+          <dd>
+            <span>{{ offreRef.nombrePostes }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.statut">Statut</span></dt>
+          <dd>
+            <span>{{ offreRef.statut }}</span>
+          </dd>
+          <dt><span jhiTranslate="frontLiggeyApp.offre.recruteur">Recruteur</span></dt>
+          <dd>
+            @if (offre()!.recruteur) {
+              <div>
+                <a [routerLink]="['/recruteur', offre()!.recruteur?.id, 'view']">{{ offreRef.recruteur?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/offre', offreRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -8,7 +8,15 @@
       "entities": {
         "main": "Entities",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
-        "adminAuthority": "Authority"
+        "userProfile": "User Profile",
+        "offre": "Offre",
+        "recruteur": "Recruteur",
+        "candidat": "Candidat",
+        "candidature": "Candidature",
+        "experiences": "Experiences",
+        "diplomes": "Diplomes",
+        "competences": "Competences",
+        "autresRessources": "Autres Ressources"
       },
       "account": {
         "main": "Account",
