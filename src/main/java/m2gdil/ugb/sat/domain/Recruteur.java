@@ -1,13 +1,24 @@
 package m2gdil.ugb.sat.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
+
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 /**
  * A Recruteur.
@@ -25,11 +36,11 @@ public class Recruteur implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @NotNull
+   
     @Column(name = "nom_entreprise", nullable = false)
     private String nomEntreprise;
 
-    @NotNull
+   
     @Column(name = "secteur_entreprise", nullable = false)
     private String secteurEntreprise;
 

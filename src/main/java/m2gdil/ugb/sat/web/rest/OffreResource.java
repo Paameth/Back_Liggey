@@ -1,21 +1,33 @@
 package m2gdil.ugb.sat.web.rest;
 
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import m2gdil.ugb.sat.repository.OffreRepository;
-import m2gdil.ugb.sat.service.OffreService;
-import m2gdil.ugb.sat.service.dto.OffreDTO;
-import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import m2gdil.ugb.sat.domain.enumeration.TypeContrat;
+import m2gdil.ugb.sat.repository.OffreRepository;
+import m2gdil.ugb.sat.service.OffreService;
+import m2gdil.ugb.sat.service.dto.OffreDTO;
+import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.ResponseUtil;
 
@@ -168,4 +180,16 @@ public class OffreResource {
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
     }
+
+    // creation de la requete
+    @GetMapping("/_search/offres")
+    public ResponseEntity<List<OffreDTO>> searchOffres(
+        @RequestParam(required = false) TypeContrat typeContrat,
+        @RequestParam(required = false) String localisation,
+        @RequestParam(required = false) String poste
+    ) {
+        List<OffreDTO> result = offreService.searchOffres(typeContrat, localisation, poste);
+        return ResponseEntity.ok().body(result);
+    }
+
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import m2gdil.ugb.sat.domain.Offre;
+import m2gdil.ugb.sat.domain.enumeration.TypeContrat;
 import m2gdil.ugb.sat.repository.OffreRepository;
 import m2gdil.ugb.sat.service.dto.OffreDTO;
 import m2gdil.ugb.sat.service.mapper.OffreMapper;
@@ -109,4 +110,12 @@ public class OffreService {
         LOG.debug("Request to delete Offre : {}", id);
         offreRepository.deleteById(id);
     }
+
+
+    //ajout de la methode de recherche par type de contrat,localisation etc
+    public List<OffreDTO> searchOffres(TypeContrat typeContrat, String localisation, String poste) {
+        List<Offre> offres = offreRepository.searchOffres(typeContrat, localisation, poste);
+        return offres.stream().map(offreMapper::toDto).collect(Collectors.toList());//ici le mappper convertit chaque offre en dto (pour eviter de les exposer) et le mets dans une liste qu'on renvoi a l'api
+    }
+
 }
