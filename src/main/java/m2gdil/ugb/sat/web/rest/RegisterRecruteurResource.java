@@ -1,11 +1,18 @@
 package m2gdil.ugb.sat.web.rest;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import jakarta.transaction.Transactional;
+
+import org.springframework.web.bind.annotation.RequestBody;
+
 import m2gdil.ugb.sat.domain.Recruteur;
 import m2gdil.ugb.sat.domain.UserProfile;
 import m2gdil.ugb.sat.repository.RecruteurRepository;
@@ -14,6 +21,7 @@ import m2gdil.ugb.sat.repository.UserRepository;
 import m2gdil.ugb.sat.service.UserService;
 import m2gdil.ugb.sat.service.dto.RegisterRecruteurDTO;
 import m2gdil.ugb.sat.web.rest.vm.ManagedUserVM;
+
 
 
 @RestController
@@ -36,27 +44,28 @@ public class RegisterRecruteurResource {
         this.recruteurRepository = recruteurRepository;
     }
 
-    @PostMapping("/register-recruteur")
+   
+   @PostMapping("/register-recruteur")
+    @Transactional // ← ajoute ça ici
     public ResponseEntity<?> registerRecruteur(@RequestBody RegisterRecruteurDTO dto) {
-        String login = dto.getEmail().split("@")[0]; // on dérive le login de l’email
+        String login = dto.getLogin();
 
-        // Vérifier si login ou email existent
-        if (userRepository.findOneByLogin(login.toLowerCase()).isPresent()) {
-            return ResponseEntity.badRequest().body("Ce login est déjà utilisé.");
+        if (login == null || login.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Le login est obligatoire.");
         }
 
-        if (userRepository.findOneByEmailIgnoreCase(dto.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body("Cet email est déjà utilisé.");
+        // Vérifier si login existe déjà
+        if (userRepository.findOneByLogin(login.toLowerCase()).isPresent()) {
+            return ResponseEntity.badRequest().body("Ce login est déjà utilisé.");
         }
 
         // Créer User via JHipster
         ManagedUserVM userVM = new ManagedUserVM();
         userVM.setLogin(login);
-        userVM.setEmail(dto.getEmail());
         userVM.setPassword(dto.getPassword());
-        userVM.setLangKey("fr"); // ou "en"
-        userVM.setFirstName("Recruteur");
-        userVM.setLastName("Nouveau");
+        userVM.setLangKey("fr");
+        userVM.setFirstName("");
+        userVM.setLastName("");
 
         m2gdil.ugb.sat.domain.User newUser = userService.registerUser(userVM, dto.getPassword());
 
@@ -70,6 +79,11 @@ public class RegisterRecruteurResource {
         recruteur.setUser(profile);
         recruteurRepository.save(recruteur);
 
-        return ResponseEntity.ok("Inscription réussie !");
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Inscription réussie !");
+        return ResponseEntity.ok(response);
+
+
     }
+
 }

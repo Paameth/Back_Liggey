@@ -37,11 +37,11 @@ public class Recruteur implements Serializable {
     private Long id;
 
    
-    @Column(name = "nom_entreprise", nullable = false)
+    @Column(name = "nom_entreprise")
     private String nomEntreprise;
 
    
-    @Column(name = "secteur_entreprise", nullable = false)
+    @Column(name = "secteur_entreprise")
     private String secteurEntreprise;
 
     @JsonIgnoreProperties(value = { "user", "recruteur", "candidat" }, allowSetters = true)

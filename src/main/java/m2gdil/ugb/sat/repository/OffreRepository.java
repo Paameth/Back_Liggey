@@ -29,5 +29,6 @@ public interface OffreRepository extends JpaRepository<Offre, Long>, JpaSpecific
         @Param("poste") String poste
     );
 
+
 }//permet d'écrire des requêtes dynamiques avec des critères (Specifications).
 

@@ -1,18 +1,27 @@
 package m2gdil.ugb.sat.service.dto;
 
 public class RegisterRecruteurDTO {
-    private String email;
-    private String password;
 
-    public String getEmail() {
-        return email;
+  
+    
+    private String login;
+    private String password;
+    
+      public RegisterRecruteurDTO() {
+        }
+    
+
+    public String getLogin() {
+        return login;
     }
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    
 
     public String getPassword() {
         return password;
+    }
+
+    public void setLogin(String login){
+        this.login=login;
     }
     public void setPassword(String password) {
         this.password = password;
