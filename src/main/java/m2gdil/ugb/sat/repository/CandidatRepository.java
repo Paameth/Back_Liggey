@@ -1,7 +1,11 @@
 package m2gdil.ugb.sat.repository;
 
 import m2gdil.ugb.sat.domain.Candidat;
+
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -9,4 +13,7 @@ import org.springframework.stereotype.Repository;
  */
 @SuppressWarnings("unused")
 @Repository
-public interface CandidatRepository extends JpaRepository<Candidat, Long> {}
+public interface CandidatRepository extends JpaRepository<Candidat, Long> {
+    @Query("SELECT c FROM Candidat c JOIN c.user up JOIN up.user u WHERE u.login = :login")
+    Optional<Candidat> findByUserLogin(@Param("login") String login);
+}

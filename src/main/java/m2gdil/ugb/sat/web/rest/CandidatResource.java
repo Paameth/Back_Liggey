@@ -5,15 +5,27 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import m2gdil.ugb.sat.repository.CandidatRepository;
-import m2gdil.ugb.sat.service.CandidatService;
-import m2gdil.ugb.sat.service.dto.CandidatDTO;
-import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import m2gdil.ugb.sat.repository.CandidatRepository;
+import m2gdil.ugb.sat.security.SecurityUtils;
+import m2gdil.ugb.sat.service.CandidatService;
+import m2gdil.ugb.sat.service.dto.CandidatDTO;
+import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.ResponseUtil;
 
@@ -166,4 +178,17 @@ public class CandidatResource {
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
     }
+
+    @GetMapping("/is-candidat")
+public ResponseEntity<Boolean> isCandidat() {
+    String login = SecurityUtils.getCurrentUserLogin().orElse(null);
+
+    if (login == null) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(false);
+    }
+
+    boolean isCandidat = candidatRepository.findByUserLogin(login).isPresent();
+
+    return ResponseEntity.ok(isCandidat);
+}
 }
