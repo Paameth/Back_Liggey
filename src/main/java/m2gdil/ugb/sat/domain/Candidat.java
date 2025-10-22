@@ -331,4 +331,6 @@ public class Candidat implements Serializable {
             ", statut='" + getStatut() + "'" +
             "}";
     }
+
+   
 }

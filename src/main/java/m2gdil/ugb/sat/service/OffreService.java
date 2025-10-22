@@ -4,14 +4,17 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import m2gdil.ugb.sat.domain.Offre;
-import m2gdil.ugb.sat.repository.OffreRepository;
-import m2gdil.ugb.sat.service.dto.OffreDTO;
-import m2gdil.ugb.sat.service.mapper.OffreMapper;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import m2gdil.ugb.sat.domain.Offre;
+import m2gdil.ugb.sat.domain.enumeration.TypeContrat;
+import m2gdil.ugb.sat.repository.OffreRepository;
+import m2gdil.ugb.sat.service.dto.OffreDTO;
+import m2gdil.ugb.sat.service.mapper.OffreMapper;
 
 /**
  * Service Implementation for managing {@link m2gdil.ugb.sat.domain.Offre}.
@@ -109,4 +112,20 @@ public class OffreService {
         LOG.debug("Request to delete Offre : {}", id);
         offreRepository.deleteById(id);
     }
+
+
+    //ajout de la methode de recherche par type de contrat,localisation etc
+    public List<OffreDTO> searchOffres(TypeContrat typeContrat, String localisation, String poste) {
+    if (localisation != null && localisation.trim().isEmpty()) {
+        localisation = null;
+    }
+    if (poste != null && poste.trim().isEmpty()) {
+        poste = null;
+    }
+
+    List<Offre> offres = offreRepository.searchOffres(typeContrat, localisation, poste);
+    return offres.stream().map(offreMapper::toDto).collect(Collectors.toList());
+}
+
+
 }

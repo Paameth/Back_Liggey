@@ -8,12 +8,14 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import m2gdil.ugb.sat.repository.RecruteurRepository;
+import m2gdil.ugb.sat.security.SecurityUtils;
 import m2gdil.ugb.sat.service.RecruteurService;
 import m2gdil.ugb.sat.service.dto.RecruteurDTO;
 import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.jhipster.web.util.HeaderUtil;
@@ -168,4 +170,18 @@ public class RecruteurResource {
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
     }
+
+   @GetMapping("/is-recruteur")
+public ResponseEntity<Boolean> isRecruteur() {
+    String login = SecurityUtils.getCurrentUserLogin().orElse(null);
+
+    if (login == null) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(false);
+    }
+
+    boolean isRecruteur = recruteurRepository.findByUserLogin(login).isPresent();
+
+    return ResponseEntity.ok(isRecruteur);
+}
+
 }

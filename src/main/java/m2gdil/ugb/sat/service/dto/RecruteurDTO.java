@@ -12,10 +12,8 @@ public class RecruteurDTO implements Serializable {
 
     private Long id;
 
-    @NotNull
     private String nomEntreprise;
 
-    @NotNull
     private String secteurEntreprise;
 
     private UserProfileDTO user;

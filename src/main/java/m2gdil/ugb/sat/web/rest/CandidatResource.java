@@ -2,18 +2,41 @@ package m2gdil.ugb.sat.web.rest;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import m2gdil.ugb.sat.repository.CandidatRepository;
-import m2gdil.ugb.sat.service.CandidatService;
-import m2gdil.ugb.sat.service.dto.CandidatDTO;
-import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import m2gdil.ugb.sat.domain.UserProfile;
+import m2gdil.ugb.sat.repository.CandidatRepository;
+import m2gdil.ugb.sat.repository.UserProfileRepository;
+import m2gdil.ugb.sat.repository.UserRepository;
+import m2gdil.ugb.sat.security.SecurityUtils;
+import m2gdil.ugb.sat.service.CandidatService;
+import m2gdil.ugb.sat.service.dto.CandidatDTO;
+import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.ResponseUtil;
 
@@ -35,9 +58,15 @@ public class CandidatResource {
 
     private final CandidatRepository candidatRepository;
 
-    public CandidatResource(CandidatService candidatService, CandidatRepository candidatRepository) {
+    private final UserRepository userRepository;
+
+    private final UserProfileRepository userProfileRepository;
+
+    public CandidatResource(CandidatService candidatService, CandidatRepository candidatRepository,UserRepository userRepository, UserProfileRepository userProfileRepository) {
         this.candidatService = candidatService;
         this.candidatRepository = candidatRepository;
+        this.userRepository=userRepository;
+        this.userProfileRepository=userProfileRepository;
     }
 
     /**
@@ -166,4 +195,89 @@ public class CandidatResource {
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
     }
+
+    @GetMapping("/is-candidat")
+    public ResponseEntity<Boolean> isCandidat() {
+        String login = SecurityUtils.getCurrentUserLogin().orElse(null);
+
+        if (login == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(false);
+        }
+
+        boolean isCandidat = candidatRepository.findByUserLogin(login).isPresent();
+
+        return ResponseEntity.ok(isCandidat);
+    }
+
+        @PostMapping("/complete-profile")
+    @Transactional
+    public ResponseEntity<?> completeProfile(
+         @RequestParam("nom") String nom,
+        @RequestParam("prenom") String prenom,
+        @RequestParam("telephone") Integer telephone,
+        @RequestParam("adresse") String adresse,
+        @RequestParam("dateNaissance") String dateNaissanceStr
+       
+    ) {
+        // Récupérer le login de l'utilisateur connecté via le token JWT
+        String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() ->
+            new RuntimeException("Utilisateur non connecté")
+        );
+
+        // Récupérer le User
+        m2gdil.ugb.sat.domain.User user = userRepository.findOneByLogin(login)
+            .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+
+        // Récupérer le UserProfile lié
+        UserProfile profile = userProfileRepository.findByUser(user)
+            .orElseThrow(() -> new RuntimeException("UserProfile non trouvé"));
+
+         // Mettre à jour les informations
+        user.setFirstName(prenom);
+        user.setLastName(nom);
+        profile.setTelephone(telephone);
+        profile.setAdresse(adresse);
+
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate localDate = LocalDate.parse(dateNaissanceStr, formatter);
+        Instant dateNaissance = localDate.atStartOfDay(ZoneId.systemDefault()).toInstant();
+
+        profile.setDateNaissance(dateNaissance);
+
+        
+
+        userProfileRepository.save(profile);
+        return ResponseEntity.ok(profile);
+    }
+
+     @GetMapping("/candidat")
+    public ResponseEntity<?> getCurrentCandidat() {
+        String login = SecurityUtils.getCurrentUserLogin()
+            .orElseThrow(() -> new RuntimeException("Utilisateur non connecté"));
+
+        
+        //recuperer le user
+        m2gdil.ugb.sat.domain.User user = userRepository.findOneByLogin(login)
+            .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+
+
+        // Récupérer le UserProfile lié    
+        var profile = userProfileRepository.findByUser(user)
+            .orElseThrow(() -> new RuntimeException("Profil non trouvé"));
+
+        
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("nom", user.getLastName());
+        response.put("prenom", user.getFirstName());
+        response.put("telephone", profile.getTelephone());
+        response.put("adresse", profile.getAdresse());
+        response.put("dateNaissance", profile.getDateNaissance());
+        
+
+        return ResponseEntity.ok(response);
+    }
+
+
 }

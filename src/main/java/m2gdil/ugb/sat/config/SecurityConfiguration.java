@@ -1,12 +1,9 @@
 package m2gdil.ugb.sat.config;
 
-import static org.springframework.security.config.Customizer.withDefaults;
-
-import m2gdil.ugb.sat.security.*;
-import m2gdil.ugb.sat.web.filter.SpaWebFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import static org.springframework.security.config.Customizer.withDefaults;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
@@ -20,7 +17,12 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.web.servlet.util.matcher.MvcRequestMatcher;
 import org.springframework.web.servlet.handler.HandlerMappingIntrospector;
+
+import m2gdil.ugb.sat.security.AuthoritiesConstants;
+import m2gdil.ugb.sat.web.filter.SpaWebFilter;
 import tech.jhipster.config.JHipsterProperties;
+
+
 
 @Configuration
 @EnableMethodSecurity(securedEnabled = true)
@@ -67,9 +69,14 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/authenticate")).permitAll()
                     .requestMatchers(mvc.pattern("/api/register")).permitAll()
                     .requestMatchers(mvc.pattern("/api/activate")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/account/reset-password/init")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/account/reset-password/finish")).permitAll()
+                   
                     .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
+                    .requestMatchers(mvc.pattern("/api/offres/_search/offres")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/register-recruteur")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/register-candidat")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/recruteurs/is-recruteur")).authenticated()
+                    .requestMatchers(mvc.pattern("/api/candidats/is-candidat")).authenticated()
+                    .requestMatchers(mvc.pattern("/api/candidats/candidat")).authenticated()
                     .requestMatchers(mvc.pattern("/api/**")).authenticated()
                     .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/management/health")).permitAll()
@@ -85,6 +92,7 @@ public class SecurityConfiguration {
                     .accessDeniedHandler(new BearerTokenAccessDeniedHandler())
             )
             .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults()));
+            
         return http.build();
     }
 
@@ -92,4 +100,5 @@ public class SecurityConfiguration {
     MvcRequestMatcher.Builder mvc(HandlerMappingIntrospector introspector) {
         return new MvcRequestMatcher.Builder(introspector);
     }
+    
 }

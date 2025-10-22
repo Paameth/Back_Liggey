@@ -2,6 +2,7 @@ package m2gdil.ugb.sat.service.dto;
 
 import java.io.Serializable;
 import java.util.Objects;
+
 import m2gdil.ugb.sat.domain.User;
 
 /**
@@ -15,6 +16,9 @@ public class UserDTO implements Serializable {
 
     private String login;
 
+    private String firstName;
+    private String lastName;
+
     public UserDTO() {
         // Empty constructor needed for Jackson.
     }
@@ -23,6 +27,8 @@ public class UserDTO implements Serializable {
         this.id = user.getId();
         // Customize it here if you need, or not, firstName/lastName/etc
         this.login = user.getLogin();
+        this.firstName=user.getFirstName();
+        this.lastName=user.getLastName();
     }
 
     public Long getId() {
@@ -39,6 +45,22 @@ public class UserDTO implements Serializable {
 
     public void setLogin(String login) {
         this.login = login;
+    }
+
+     public String getNom() {
+        return lastName;
+    }
+
+    public String getPrenom(){
+        return firstName;
+    }
+
+    public void setNom(String Nom){
+        this.lastName=Nom;
+    }
+
+    public void setPrenom(String Prenom){
+        this.firstName=Prenom;
     }
 
     @Override
