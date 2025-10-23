@@ -2,20 +2,34 @@ package m2gdil.ugb.sat.web.rest;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+
+import m2gdil.ugb.sat.domain.Candidat;
+import m2gdil.ugb.sat.domain.UserProfile;
+import m2gdil.ugb.sat.domain.enumeration.TypeContrat;
+import m2gdil.ugb.sat.repository.CandidatRepository;
 import m2gdil.ugb.sat.repository.ExperiencesRepository;
+import m2gdil.ugb.sat.repository.UserProfileRepository;
+import m2gdil.ugb.sat.repository.UserRepository;
+import m2gdil.ugb.sat.security.SecurityUtils;
+import m2gdil.ugb.sat.service.CandidatService;
 import m2gdil.ugb.sat.service.ExperiencesService;
 import m2gdil.ugb.sat.service.dto.ExperiencesDTO;
 import m2gdil.ugb.sat.web.rest.errors.BadRequestAlertException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+
+import m2gdil.ugb.sat.domain.Experiences;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.ResponseUtil;
 
@@ -36,10 +50,23 @@ public class ExperiencesResource {
     private final ExperiencesService experiencesService;
 
     private final ExperiencesRepository experiencesRepository;
+    private final CandidatService candidatService;
 
-    public ExperiencesResource(ExperiencesService experiencesService, ExperiencesRepository experiencesRepository) {
+    private final CandidatRepository candidatRepository;
+
+    private final UserRepository userRepository;
+
+    private final UserProfileRepository userProfileRepository;
+
+    
+
+    public ExperiencesResource(ExperiencesService experiencesService, ExperiencesRepository experiencesRepository,CandidatService candidatService, CandidatRepository candidatRepository, UserRepository userRepository, UserProfileRepository userProfileRepository) {
         this.experiencesService = experiencesService;
         this.experiencesRepository = experiencesRepository;
+        this.candidatService = candidatService;
+        this.candidatRepository = candidatRepository;
+        this.userRepository=userRepository;
+        this.userProfileRepository=userProfileRepository;
     }
 
     /**
@@ -168,4 +195,44 @@ public class ExperiencesResource {
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
     }
+
+
+    @PostMapping("/ajouter-experience")
+@Transactional
+public ResponseEntity<?> ajouterExperience(
+    @RequestParam("poste") String poste,
+    @RequestParam("ville") String ville,
+    @RequestParam("contrat") TypeContrat contrat,
+    @RequestParam("entreprise") String entreprise
+) {
+    // 1️⃣ Récupérer le login de l'utilisateur connecté
+    String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() ->
+        new RuntimeException("Utilisateur non connecté")
+    );
+
+    // 2️⃣ Récupérer le User
+    m2gdil.ugb.sat.domain.User user = userRepository.findOneByLogin(login)
+        .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+
+    // 3️⃣ Récupérer le UserProfile
+    UserProfile profile = userProfileRepository.findByUser(user)
+        .orElseThrow(() -> new RuntimeException("Profil non trouvé"));
+
+    // 4️⃣ Récupérer le Candidat lié à ce UserProfile
+    Candidat candidat = candidatRepository.findByUser(profile)
+        .orElseThrow(() -> new RuntimeException("Candidat non trouvé"));
+    
+    Experiences experience = experiencesRepository.findByUser(candidat)
+        .orElseThrow(() -> new RuntimeException("Experience non trouvé"));
+
+    // 5️⃣ Mettre à jour les infos
+    experience.setPoste(poste);
+    experience.setTypeContrat(contrat);
+    experience.setEntreprise(entreprise);
+    experience.setVille(ville);
+
+   experiencesRepository.save(experience);
+
+    return ResponseEntity.ok(candidat);
+}
 }

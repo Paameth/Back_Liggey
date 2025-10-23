@@ -1,6 +1,11 @@
 package m2gdil.ugb.sat.repository;
 
+import m2gdil.ugb.sat.domain.Candidat;
 import m2gdil.ugb.sat.domain.Experiences;
+import m2gdil.ugb.sat.domain.UserProfile;
+
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.*;
 import org.springframework.stereotype.Repository;
 
@@ -9,4 +14,6 @@ import org.springframework.stereotype.Repository;
  */
 @SuppressWarnings("unused")
 @Repository
-public interface ExperiencesRepository extends JpaRepository<Experiences, Long> {}
+public interface ExperiencesRepository extends JpaRepository<Experiences, Long> {
+    Optional<Experiences> findByUser(Candidat candidat);
+}

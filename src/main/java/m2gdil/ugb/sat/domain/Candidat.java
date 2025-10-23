@@ -332,5 +332,5 @@ public class Candidat implements Serializable {
             "}";
     }
 
-   
+  
 }

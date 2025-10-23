@@ -19,5 +19,5 @@ public interface CandidatRepository extends JpaRepository<Candidat, Long> {
     @Query("SELECT c FROM Candidat c JOIN c.user up JOIN up.user u WHERE u.login = :login")
     Optional<Candidat> findByUserLogin(@Param("login") String login);
 
-    
+    Optional<Candidat> findByUser(UserProfile userProfile);
 }
