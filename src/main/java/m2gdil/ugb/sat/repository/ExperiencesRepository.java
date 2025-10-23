@@ -15,5 +15,5 @@ import org.springframework.stereotype.Repository;
 @SuppressWarnings("unused")
 @Repository
 public interface ExperiencesRepository extends JpaRepository<Experiences, Long> {
-    Optional<Experiences> findByUser(Candidat candidat);
+    Optional<Experiences> findByCandidat(Candidat candidat);
 }

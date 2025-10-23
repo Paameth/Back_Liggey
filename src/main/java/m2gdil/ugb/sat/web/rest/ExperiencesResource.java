@@ -197,7 +197,7 @@ public class ExperiencesResource {
     }
 
 
-    @PostMapping("/ajouter-experience")
+   @PostMapping("/ajouter-experience")
 @Transactional
 public ResponseEntity<?> ajouterExperience(
     @RequestParam("poste") String poste,
@@ -221,18 +221,19 @@ public ResponseEntity<?> ajouterExperience(
     // 4️⃣ Récupérer le Candidat lié à ce UserProfile
     Candidat candidat = candidatRepository.findByUser(profile)
         .orElseThrow(() -> new RuntimeException("Candidat non trouvé"));
-    
-    Experiences experience = experiencesRepository.findByUser(candidat)
-        .orElseThrow(() -> new RuntimeException("Experience non trouvé"));
 
-    // 5️⃣ Mettre à jour les infos
+    // 5️⃣ Créer une nouvelle expérience
+    Experiences experience = new Experiences();
     experience.setPoste(poste);
+    experience.setVille(ville);
     experience.setTypeContrat(contrat);
     experience.setEntreprise(entreprise);
-    experience.setVille(ville);
+    experience.setCandidat(candidat);
 
-   experiencesRepository.save(experience);
+    // 6️⃣ Sauvegarder
+    experiencesRepository.save(experience);
 
-    return ResponseEntity.ok(candidat);
+    return ResponseEntity.ok(experience);
 }
+
 }
