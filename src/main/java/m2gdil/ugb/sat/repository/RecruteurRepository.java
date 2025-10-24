@@ -20,4 +20,6 @@ public interface RecruteurRepository extends JpaRepository<Recruteur, Long> {
     @Query("SELECT r FROM Recruteur r JOIN r.user up JOIN up.user u WHERE u.login = :login")
     Optional<Recruteur> findByUserLogin(@Param("login") String login);
     Optional<Recruteur> findOneByUserId(Long userId);
+    Optional<Recruteur> findByUser(UserProfile userProfile);
 }
+
