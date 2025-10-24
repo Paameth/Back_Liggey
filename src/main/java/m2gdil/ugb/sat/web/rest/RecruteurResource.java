@@ -225,16 +225,17 @@ public ResponseEntity<Boolean> isRecruteur() {
         var profile = userProfileRepository.findByUser(user)
             .orElseThrow(() -> new RuntimeException("Profil non trouvé"));
 
+        var recruteur=recruteurRepository.findByUser(profile)
+            .orElseThrow(() -> new RuntimeException("Recruteur non trouvé"));
         
-
         Map<String, Object> response = new HashMap<>();
-        response.put("nom", user.getLastName());
-        response.put("prenom", user.getFirstName());
-        response.put("telephone", profile.getTelephone());
+        response.put("nom_entreprise",recruteur.getNomEntreprise());
+        response.put("secteur_entreprise", recruteur.getSecteurEntreprise());
+        response.put("firstname", user.getFirstName());
+        response.put("lastname", user.getLastName());
         response.put("email", user.getEmail());
-        response.put("adresse", profile.getAdresse());
-        response.put("dateNaissance", profile.getDateNaissance());
-        
+       
+       
         return ResponseEntity.ok(response);
     }
 
@@ -244,12 +245,13 @@ public ResponseEntity<Boolean> isRecruteur() {
   @PostMapping("/complete-profile")
     @Transactional
     public ResponseEntity<?> completeProfile(
-         @RequestParam("nom") String nom,
-        @RequestParam("prenom") String prenom,
-        @RequestParam("telephone") Integer telephone,
-        @RequestParam("email") String email,
-        @RequestParam("adresse") String adresse,
-        @RequestParam("dateNaissance") String dateNaissanceStr
+         @RequestParam("nom_entreprise") String nom_entreprise,
+        @RequestParam("secteur_entreprise") String secteur_entreprise,
+        @RequestParam("firstname") String firstname,
+         @RequestParam("lastname") String lastname,
+        @RequestParam("email") String email
+       
+      
        
     ) {
         // Récupérer le login de l'utilisateur connecté via le token JWT
@@ -264,24 +266,24 @@ public ResponseEntity<Boolean> isRecruteur() {
         // Récupérer le UserProfile lié
         UserProfile profile = userProfileRepository.findByUser(user)
             .orElseThrow(() -> new RuntimeException("UserProfile non trouvé"));
+        
+        var recruteur=recruteurRepository.findByUser(profile)
+            .orElseThrow(() -> new RuntimeException("Recruteur non trouvé"));
 
          // Mettre à jour les informations
-        user.setFirstName(prenom);
-        user.setLastName(nom);
+        recruteur.setNomEntreprise(nom_entreprise);
+        recruteur.setSecteurEntreprise(secteur_entreprise);
         user.setEmail(email);
-        profile.setTelephone(telephone);
-        profile.setAdresse(adresse);
+        user.setFirstName(firstname);
+        user.setLastName(lastname);
 
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate localDate = LocalDate.parse(dateNaissanceStr, formatter);
-        Instant dateNaissance = localDate.atStartOfDay(ZoneId.systemDefault()).toInstant();
-
-        profile.setDateNaissance(dateNaissance);
 
         
 
-        userProfileRepository.save(profile);
+        
+
+        userRepository.save(user);
+        recruteurRepository.save(recruteur);
         return ResponseEntity.ok(profile);
     }
 

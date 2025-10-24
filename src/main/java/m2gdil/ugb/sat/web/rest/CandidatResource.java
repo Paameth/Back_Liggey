@@ -223,6 +223,8 @@ public class CandidatResource {
         return ResponseEntity.ok(isCandidat);
     }
 
+    //Completer profil
+
         @PostMapping("/complete-profile")
     @Transactional
     public ResponseEntity<?> completeProfile(

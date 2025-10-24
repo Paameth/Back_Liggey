@@ -75,6 +75,7 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/register-recruteur")).permitAll()
                     .requestMatchers(mvc.pattern("/api/register-candidat")).permitAll()
                     .requestMatchers(mvc.pattern("/api/recruteurs/is-recruteur")).authenticated()
+                    .requestMatchers(mvc.pattern("/api/recruteurs/complete-profil")).authenticated()
                     .requestMatchers(mvc.pattern("/api/candidats/is-candidat")).authenticated()
                      .requestMatchers(mvc.pattern("/api/candidats/complete-profil")).authenticated()
                     .requestMatchers(mvc.pattern("/api/candidats/candidat")).authenticated()
