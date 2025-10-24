@@ -192,4 +192,5 @@ public class OffreResource {
         return ResponseEntity.ok().body(result);
     }
 
+    
 }

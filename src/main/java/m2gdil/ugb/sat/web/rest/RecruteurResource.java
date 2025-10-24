@@ -4,9 +4,12 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+
+import m2gdil.ugb.sat.domain.Recruteur;
 import m2gdil.ugb.sat.repository.RecruteurRepository;
 import m2gdil.ugb.sat.security.SecurityUtils;
 import m2gdil.ugb.sat.service.RecruteurService;
@@ -20,6 +23,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.ResponseUtil;
+import java.util.Map;
+import java.util.HashMap;
 
 /**
  * REST controller for managing {@link m2gdil.ugb.sat.domain.Recruteur}.
@@ -183,5 +188,24 @@ public ResponseEntity<Boolean> isRecruteur() {
 
     return ResponseEntity.ok(isRecruteur);
 }
+@GetMapping("/me")
+public ResponseEntity<?> getRecruteurConnecte() {
+    // Récupérer le login de l'utilisateur connecté
+    String login = SecurityUtils.getCurrentUserLogin()
+            .orElseThrow(() -> new RuntimeException("Utilisateur non connecté"));
+
+    // Chercher le recruteur par login
+    Recruteur recruteur = recruteurRepository.findByUserLogin(login)
+            .orElseThrow(() -> new RuntimeException("Recruteur non trouvé"));
+
+    // Construire la réponse avec l'ID et autres infos
+    Map<String, Object> response = new HashMap<>();
+    response.put("id", recruteur.getId()); // 🔹 l'ID réel
+
+   
+
+    return ResponseEntity.ok(response);
+}
+
 
 }
