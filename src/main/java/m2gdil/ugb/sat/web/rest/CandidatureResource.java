@@ -166,4 +166,16 @@ public class CandidatureResource {
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, true, ENTITY_NAME, id.toString()))
             .build();
     }
+    /**
+ * POST /candidatures/postuler/{offreId} : Le candidat connecté postule à une offre.
+ */
+@PostMapping("/postuler/{offreId}")
+public ResponseEntity<CandidatureDTO> postuler(@PathVariable Long offreId) {
+    LOG.debug("REST request to postuler to offre: {}", offreId);
+    CandidatureDTO result = candidatureService.postuler(offreId);
+    return ResponseEntity.ok(result);
+}
+
+
+
 }

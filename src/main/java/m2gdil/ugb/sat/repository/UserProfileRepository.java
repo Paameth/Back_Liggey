@@ -16,4 +16,5 @@ import m2gdil.ugb.sat.domain.UserProfile;
 public interface UserProfileRepository extends JpaRepository<UserProfile, Long> {
     // Méthode pour récupérer un UserProfile à partir d’un User
     Optional<UserProfile> findByUser(User user);
+    Optional<UserProfile> findOneByUserId(Long userId);
 }

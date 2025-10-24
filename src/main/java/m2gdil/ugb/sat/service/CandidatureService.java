@@ -13,6 +13,20 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+
+import m2gdil.ugb.sat.domain.Candidat;
+import m2gdil.ugb.sat.domain.Offre;
+import m2gdil.ugb.sat.domain.User;
+import m2gdil.ugb.sat.domain.UserProfile;
+import m2gdil.ugb.sat.repository.CandidatRepository;
+import m2gdil.ugb.sat.repository.OffreRepository;
+import m2gdil.ugb.sat.repository.UserRepository;
+import m2gdil.ugb.sat.repository.UserProfileRepository;
+import m2gdil.ugb.sat.security.SecurityUtils;
+import java.time.Instant;
+import java.util.Optional;
+
+
 /**
  * Service Implementation for managing {@link m2gdil.ugb.sat.domain.Candidature}.
  */
@@ -26,10 +40,29 @@ public class CandidatureService {
 
     private final CandidatureMapper candidatureMapper;
 
-    public CandidatureService(CandidatureRepository candidatureRepository, CandidatureMapper candidatureMapper) {
-        this.candidatureRepository = candidatureRepository;
-        this.candidatureMapper = candidatureMapper;
-    }
+
+    private final UserRepository userRepository;
+private final UserProfileRepository userProfileRepository;
+private final CandidatRepository candidatRepository;
+private final OffreRepository offreRepository;
+
+
+    public CandidatureService(
+    CandidatureRepository candidatureRepository,
+    CandidatureMapper candidatureMapper,
+    UserRepository userRepository,
+    UserProfileRepository userProfileRepository,
+    CandidatRepository candidatRepository,
+    OffreRepository offreRepository
+) {
+    this.candidatureRepository = candidatureRepository;
+    this.candidatureMapper = candidatureMapper;
+    this.userRepository = userRepository;
+    this.userProfileRepository = userProfileRepository;
+    this.candidatRepository = candidatRepository;
+    this.offreRepository = offreRepository;
+}
+
 
     /**
      * Save a candidature.
@@ -109,4 +142,49 @@ public class CandidatureService {
         LOG.debug("Request to delete Candidature : {}", id);
         candidatureRepository.deleteById(id);
     }
+
+
+/**
+ * Retourne l'id du candidat associé à l'utilisateur actuellement connecté.
+ * Chaîne : jhi_user.id -> user_profile.user_id -> candidat.user_id
+ */
+public Optional<Long> getCandidatIdForCurrentUser() {
+    return SecurityUtils.getCurrentUserLogin() // Optional<String> login
+        .flatMap(login -> userRepository.findOneByLogin(login)) // Optional<User>
+        .flatMap(user -> {
+            Long jhiUserId = user.getId(); // jhi_user.id
+            return userProfileRepository.findOneByUserId(jhiUserId); // Optional<UserProfile>
+        })
+        .flatMap(userProfile -> {
+            Long userProfileId = userProfile.getId(); // user_profile.id
+            return candidatRepository.findOneByUserId(userProfileId); // Optional<Candidat>
+        })
+        .map(Candidat::getId); // Optional<Long>
+}
+
+
+
+/**
+ * Enregistre une candidature pour l'utilisateur connecté.
+ */
+public CandidatureDTO postuler(Long offreId) {
+    Long candidatId = getCandidatIdForCurrentUser()
+        .orElseThrow(() -> new RuntimeException("Utilisateur non connecté ou non candidat"));
+
+    Candidat candidat = candidatRepository.findById(candidatId)
+        .orElseThrow(() -> new RuntimeException("Candidat introuvable"));
+
+    Offre offre = offreRepository.findById(offreId)
+        .orElseThrow(() -> new RuntimeException("Offre introuvable"));
+
+    Candidature candidature = new Candidature();
+    candidature.setDateCandidature(Instant.now());
+    candidature.setCandidat(candidat);
+    candidature.setOffre(offre);
+
+    candidature = candidatureRepository.save(candidature);
+    return candidatureMapper.toDto(candidature);
+}
+
+    
 }

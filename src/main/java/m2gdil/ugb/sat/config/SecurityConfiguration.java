@@ -71,6 +71,8 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/activate")).permitAll()
                    
                     .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
+                    .requestMatchers(mvc.pattern("/api/offres")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/offres/**")).permitAll()
                     .requestMatchers(mvc.pattern("/api/offres/_search/offres")).permitAll()
                     .requestMatchers(mvc.pattern("/api/register-recruteur")).permitAll()
                     .requestMatchers(mvc.pattern("/api/register-candidat")).permitAll()
