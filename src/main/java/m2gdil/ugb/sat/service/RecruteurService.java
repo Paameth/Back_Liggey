@@ -6,6 +6,9 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import m2gdil.ugb.sat.domain.Recruteur;
 import m2gdil.ugb.sat.repository.RecruteurRepository;
+import m2gdil.ugb.sat.repository.UserProfileRepository;
+import m2gdil.ugb.sat.repository.UserRepository;
+import m2gdil.ugb.sat.security.SecurityUtils;
 import m2gdil.ugb.sat.service.dto.RecruteurDTO;
 import m2gdil.ugb.sat.service.mapper.RecruteurMapper;
 import org.slf4j.Logger;
@@ -26,7 +29,14 @@ public class RecruteurService {
 
     private final RecruteurMapper recruteurMapper;
 
-    public RecruteurService(RecruteurRepository recruteurRepository, RecruteurMapper recruteurMapper) {
+
+    private final UserRepository userRepository;
+    private final UserProfileRepository userProfileRepository;
+
+    public RecruteurService(RecruteurRepository recruteurRepository, RecruteurMapper recruteurMapper,UserRepository userRepository,
+                            UserProfileRepository userProfileRepository) {
+        this.userRepository = userRepository;
+        this.userProfileRepository = userProfileRepository;
         this.recruteurRepository = recruteurRepository;
         this.recruteurMapper = recruteurMapper;
     }
@@ -108,5 +118,19 @@ public class RecruteurService {
     public void delete(Long id) {
         LOG.debug("Request to delete Recruteur : {}", id);
         recruteurRepository.deleteById(id);
+    }
+
+    public Optional<Long> getRecruteurIdForCurrentUser() {
+        return SecurityUtils.getCurrentUserLogin() // Optional<String> login
+            .flatMap(login -> userRepository.findOneByLogin(login)) // Optional<User>
+            .flatMap(user -> {
+                Long jhiUserId = user.getId(); // jhi_user.id
+                return userProfileRepository.findOneByUserId(jhiUserId); // Optional<UserProfile>
+            })
+            .flatMap(userProfile -> {
+                Long userProfileId = userProfile.getId(); // user_profile.id
+                return recruteurRepository.findOneByUserId(userProfileId); // Optional<Recruteur>
+            })
+            .map(Recruteur::getId); // Optional<Long>
     }
 }

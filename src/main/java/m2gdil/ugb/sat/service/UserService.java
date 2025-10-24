@@ -53,6 +53,14 @@ public class UserService {
         this.cacheManager = cacheManager;
     }
 
+    @Transactional(readOnly = true)
+public Optional<Long> getRecruteurIdForCurrentUser() {
+    return SecurityUtils.getCurrentUserLogin() // Optional<String>
+        .flatMap(login -> userRepository.findOneByLogin(login)) // Optional<User>
+        .map(user -> user.getId()); // récupère jhi_user.id du recruteur
+}
+
+
     public Optional<User> activateRegistration(String key) {
         LOG.debug("Activating user for activation key {}", key);
         return userRepository
