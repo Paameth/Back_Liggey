@@ -1,7 +1,13 @@
 package m2gdil.ugb.sat.web.rest;
 
+import java.io.File;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -11,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,8 +35,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
+import m2gdil.ugb.sat.domain.Candidat;
+import m2gdil.ugb.sat.domain.User;
 import m2gdil.ugb.sat.domain.UserProfile;
+import m2gdil.ugb.sat.domain.enumeration.TypeContrat;
 import m2gdil.ugb.sat.repository.CandidatRepository;
 import m2gdil.ugb.sat.repository.UserProfileRepository;
 import m2gdil.ugb.sat.repository.UserRepository;
@@ -61,6 +72,9 @@ public class CandidatResource {
     private final UserRepository userRepository;
 
     private final UserProfileRepository userProfileRepository;
+
+    private static final String CV_DIRECTORY = "uploads/cv/";
+
 
     public CandidatResource(CandidatService candidatService, CandidatRepository candidatRepository,UserRepository userRepository, UserProfileRepository userProfileRepository) {
         this.candidatService = candidatService;
@@ -209,12 +223,15 @@ public class CandidatResource {
         return ResponseEntity.ok(isCandidat);
     }
 
+    //Completer profil
+
         @PostMapping("/complete-profile")
     @Transactional
     public ResponseEntity<?> completeProfile(
          @RequestParam("nom") String nom,
         @RequestParam("prenom") String prenom,
         @RequestParam("telephone") Integer telephone,
+        @RequestParam("email") String email,
         @RequestParam("adresse") String adresse,
         @RequestParam("dateNaissance") String dateNaissanceStr
        
@@ -235,6 +252,7 @@ public class CandidatResource {
          // Mettre à jour les informations
         user.setFirstName(prenom);
         user.setLastName(nom);
+        user.setEmail(email);
         profile.setTelephone(telephone);
         profile.setAdresse(adresse);
 
@@ -272,12 +290,83 @@ public class CandidatResource {
         response.put("nom", user.getLastName());
         response.put("prenom", user.getFirstName());
         response.put("telephone", profile.getTelephone());
+        response.put("email", user.getEmail());
         response.put("adresse", profile.getAdresse());
         response.put("dateNaissance", profile.getDateNaissance());
         
-
         return ResponseEntity.ok(response);
     }
+
+
+    @PostMapping("/ajouter-travail-recherche")
+@Transactional
+public ResponseEntity<?> ajouterTravailRecherche(
+    @RequestParam("intitule") String intitule,
+    @RequestParam("ville") String ville,
+    @RequestParam("contrat") TypeContrat contrat,
+    @RequestParam("salaire") Integer salaire
+) {
+    // 1️⃣ Récupérer le login de l'utilisateur connecté
+    String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() ->
+        new RuntimeException("Utilisateur non connecté")
+    );
+
+    // 2️⃣ Récupérer le User
+    m2gdil.ugb.sat.domain.User user = userRepository.findOneByLogin(login)
+        .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+
+    // 3️⃣ Récupérer le UserProfile
+    UserProfile profile = userProfileRepository.findByUser(user)
+        .orElseThrow(() -> new RuntimeException("Profil non trouvé"));
+
+    // 4️⃣ Récupérer le Candidat lié à ce UserProfile
+    Candidat candidat = candidatRepository.findByUser(profile)
+        .orElseThrow(() -> new RuntimeException("Candidat non trouvé"));
+
+    // 5️⃣ Mettre à jour les infos
+    candidat.setIntitulePoste(intitule);
+    candidat.setSalaireDesiree(salaire);
+    candidat.setTypeContratRecherche(contrat);
+    candidat.setVille(ville);
+
+    candidatRepository.save(candidat);
+
+    return ResponseEntity.ok(candidat);
+}
+
+
+//api pour televerser le cv
+
+@PostMapping("/upload-cv")
+@Transactional
+public ResponseEntity<?> uploadCv(@RequestParam("cv") MultipartFile cvFile) throws IOException {
+    String login = SecurityUtils.getCurrentUserLogin()
+        .orElseThrow(() -> new RuntimeException("Utilisateur non connecté"));
+
+    User user = userRepository.findOneByLogin(login)
+        .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+
+    UserProfile profile = userProfileRepository.findByUser(user)
+        .orElseThrow(() -> new RuntimeException("Profil non trouvé"));
+
+    Candidat candidat = candidatRepository.findByUser(profile)
+        .orElseThrow(() -> new RuntimeException("Candidat non trouvé"));
+
+    // 📁 Enregistrer le fichier dans un répertoire local
+    Path uploadDir = Paths.get("uploads/cv");
+    Files.createDirectories(uploadDir);
+
+    String fileName = UUID.randomUUID() + "_" + cvFile.getOriginalFilename();
+    Path filePath = uploadDir.resolve(fileName);
+    Files.copy(cvFile.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+    // 🗃️ Enregistrer le chemin du fichier dans la base
+    candidat.setCv(filePath.toString());
+    candidatRepository.save(candidat);
+
+    return ResponseEntity.ok(Map.of("message", "CV uploadé avec succès !"));
+}
+
 
 
 }
